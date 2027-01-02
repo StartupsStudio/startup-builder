@@ -14,7 +14,7 @@
 
 After installing dependencies, run `npm run test:packed-root`. It builds and packs the checkout, installs the tarball in a temporary project and runs the [repair reminder example](scripts/consumer.mjs) through `import ... from 'startup-builder'`. The consumer accepts the original idea and rejects an empty problem.
 
-At 0.1.0, this local check passes for the root. The manifest also advertises `startup-builder/api` and `startup-builder/db`. Their source files are missing, and tsup 8.5.1 skips them even when the build succeeds. Comparing the published package and resolving those two paths remain open.
+At 0.1.0, this local check passes for the root. The manifest also advertises `startup-builder/api` and `startup-builder/db`. Their source files are missing, and tsup 8.5.1 skips them even when the build succeeds. On January 2, 2027, `npm view startup-builder@latest version exports --json` returned 0.3.0 with only the root export. The published package’s behavior and the intended API and database entry points remain unverified.
 
 ## Reuse the tools independently
 
