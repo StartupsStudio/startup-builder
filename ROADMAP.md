@@ -10,6 +10,12 @@
 - [ ] Create a fictional business in Test through the CLI. Drop the reply after creation. Retry through the SDK with the same account, definition and request key. Verify the same business ID and exactly one creation.
 - [ ] Repeat with a changed definition under the same key. Reject the conflict and preserve the original business.
 
+### Check the local package root
+
+After installing dependencies, run `npm run test:packed-root`. It builds and packs the checkout, installs the tarball in a temporary project and runs the [repair reminder example](scripts/consumer.mjs) through `import ... from 'startup-builder'`. The consumer accepts the original idea and rejects an empty problem.
+
+At 0.1.0, this local check passes for the root. The manifest also advertises `startup-builder/api` and `startup-builder/db`. Their source files are missing, and tsup 8.5.1 skips them even when the build succeeds. Comparing the published package and resolving those two paths remain open.
+
 ## Reuse the tools independently
 
 - [ ] Use `services-builder` and `sales-builder` with one definition. Show that the promise, acceptance check and quoted terms agree.

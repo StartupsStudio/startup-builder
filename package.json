@@ -24,7 +24,8 @@
     "dev": "tsup src/index.ts src/api.ts src/db.ts --format esm --dts --watch",
     "test": "vitest",
     "lint": "eslint src/",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:packed-root": "npm run build && node scripts/check-packed-root.mjs"
   },
   "dependencies": {
     "rpc.do": "latest",
